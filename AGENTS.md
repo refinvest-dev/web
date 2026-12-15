@@ -458,3 +458,23 @@ Before reporting completion:
   결과를 확인한다. Web은 계속 Core API만 호출하며 Compute API를 직접 호출하지 않는다.
 - integration harness의 기동 절차·환경 변수·실행 증적은 `../../integration/README.md`와
   `../../integration/AGENTS.md`를 정본으로 하며, 이 파일에는 중복해서 관리하지 않는다.
+
+## 19. Agent tooling compatibility
+
+This file is the single shared instruction source for Codex and Claude Code. Claude Code reads it through the
+`@AGENTS.md` import in [CLAUDE.md](CLAUDE.md). Keep only tool-specific settings in `CLAUDE.md` and `.claude/`;
+do not copy rules there. Shared procedures live in `.agents/skills/` (Claude wrappers in `.claude/skills/`).
+Run completion checks with the [verify-change skill](.agents/skills/verify-change/SKILL.md).
+
+The Next.js block below is managed by `next dev` (`agentRules` in `next.config`). Keep it in this file so both
+agents read it; `next dev` leaves `CLAUDE.md` untouched while `AGENTS.md` exists.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
